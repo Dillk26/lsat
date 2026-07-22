@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52 Days — Daily LSAT Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#18202C; --paper:#F3F4F0; --card:#FFF; --graphite:#727A85;
+    --rule:#DEE0DA; --highlight:#F0E559;
+    --exam:#B93A2E; --fix:#6B5B95; --rc:#B08908;
+    --timed:#2C5A8C; --drill:#2F6B57; --rest:#8C948C;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;font-size:17px;line-height:1.5;}
+  .sheet{max-width:900px;margin:0 auto;padding:28px 22px 90px;}
+
+  .topbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--graphite);}
+
+  .today{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--ink);
+    border-radius:3px;padding:24px 26px;margin-top:18px;
+    box-shadow:0 12px 30px -24px rgba(24,32,44,.6);}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--graphite);margin-bottom:12px;}
+  .today h1{font-size:clamp(30px,6vw,46px);font-weight:500;letter-spacing:-.03em;
+    line-height:1.05;margin:0;}
+  .swipe{position:relative;display:inline;padding:0 .06em;}
+  .swipe::before{content:"";position:absolute;left:0;right:0;top:.16em;bottom:.08em;
+    background:var(--highlight);z-index:-1;transform-origin:left center;
+    transform:scaleX(0);animation:wipe .55s cubic-bezier(.2,.7,.3,1) .25s forwards;}
+  @keyframes wipe{to{transform:scaleX(1);}}
+
+  ul.steps{list-style:none;margin:20px 0 0;padding:0;}
+  ul.steps li{position:relative;padding:7px 0 7px 26px;font-size:18px;
+    border-top:1px solid var(--rule);}
+  ul.steps li:first-child{border-top:none;}
+  ul.steps li::before{content:"";position:absolute;left:2px;top:16px;
+    width:9px;height:9px;border:1.5px solid #B9BEB6;border-radius:2px;}
+
+  .tomorrow{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);}
+  .tomorrow .lbl{font-family:"IBM Plex Mono",monospace;font-size:10px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--graphite);}
+  .tomorrow .txt{font-size:17px;color:#39424F;}
+
+  .backbtn{display:none;margin-top:16px;background:none;border:1px solid var(--rule);
+    border-radius:2px;padding:7px 12px;cursor:pointer;color:var(--ink);
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;}
+  .backbtn:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .backbtn.on{display:inline-block;}
+
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:500;
+    letter-spacing:.13em;text-transform:uppercase;padding:3px 8px;
+    border:1px solid currentColor;border-radius:2px;white-space:nowrap;display:inline-block;}
+  .c-exam{color:var(--exam);} .c-fix{color:var(--fix);} .c-rc{color:var(--rc);}
+  .c-timed{color:var(--timed);} .c-drill{color:var(--drill);} .c-rest{color:var(--rest);}
+
+  .calhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
+    gap:8px;margin:44px 0 0;border-bottom:2px solid var(--ink);padding-bottom:8px;}
+  .calhead h2{margin:0;font-size:20px;font-weight:500;}
+  .calhead span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--graphite);letter-spacing:.1em;}
+  .dow-row{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px;
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;
+    color:var(--graphite);text-align:center;}
+  .weekblock{margin-top:20px;}
+  .weekblock .wl{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:7px;}
+  .weekblock .wl .num{font-family:"IBM Plex Mono",monospace;font-size:10px;
+    letter-spacing:.16em;color:var(--graphite);text-transform:uppercase;}
+  .weekblock .wl .name{font-size:15px;font-weight:600;}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .cell{position:relative;text-align:left;cursor:pointer;background:var(--card);
+    border:1px solid var(--rule);border-radius:3px;padding:8px 8px 9px;min-height:74px;
+    font-family:inherit;display:flex;flex-direction:column;gap:4px;
+    transition:transform .12s ease,box-shadow .12s ease;}
+  .cell:hover{transform:translateY(-2px);box-shadow:0 8px 18px -14px rgba(24,32,44,.6);}
+  .cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .cell .d{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--graphite);
+    display:flex;justify-content:space-between;gap:4px;}
+  .cell .lbl{font-size:13px;line-height:1.25;font-weight:500;}
+  .cell .bar{position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;}
+  .cell.empty{background:transparent;border:1px dashed var(--rule);cursor:default;}
+  .cell.empty:hover{transform:none;box-shadow:none;}
+  .cell.rest .lbl{color:var(--graphite);}
+  .cell.past{opacity:.4;}
+  .cell.today{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink);}
+  .cell.sel{background:#FDFBE3;border-color:#C9B62F;}
+
+  .legend{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:24px;}
+
+  details.notes{margin-top:36px;border-top:2px solid var(--ink);padding-top:14px;}
+  details.notes summary{cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--graphite);}
+  details.notes ul{margin:16px 0 0;padding-left:20px;max-width:62ch;}
+  details.notes li{margin-bottom:9px;color:#39424F;}
+
+  @media (max-width:640px){
+    .sheet{padding:22px 14px 70px;}
+    .today{padding:20px 18px;}
+    ul.steps li{font-size:16px;}
+    .cell{min-height:62px;padding:6px;}
+    .cell .lbl{font-size:11px;}
+    .cell .d span:last-child{display:none;}
+    .grid,.dow-row{gap:4px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .swipe::before{animation:none;transform:scaleX(1);}
+    .cell{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="topbar">
+    <span id="dayof">—</span>
+    <span id="counter">—</span>
+  </div>
+
+  <div class="today" id="card">
+    <div class="kicker" id="kicker"></div>
+    <h1 id="title"></h1>
+    <ul class="steps" id="steps"></ul>
+    <div class="tomorrow" id="tomwrap">
+      <span class="lbl" id="tomlbl">Tomorrow</span>
+      <span class="txt" id="tomtxt"></span>
+    </div>
+    <button class="backbtn" id="back">← Back to today</button>
+  </div>
+
+  <div class="calhead">
+    <h2>All 52 days</h2>
+    <span>Tap any day</span>
+  </div>
+  <div class="dow-row">
+    <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+  </div>
+  <div id="cal"></div>
+
+  <div class="legend">
+    <span class="tag c-exam">Full exam</span>
+    <span class="tag c-fix">Fix your misses</span>
+    <span class="tag c-rc">RC deep work</span>
+    <span class="tag c-timed">Timed sections</span>
+    <span class="tag c-drill">Targeted drill</span>
+    <span class="tag c-rest">Rest</span>
+  </div>
+
+  <details class="notes">
+    <summary>Ground rules</summary>
+    <ul>
+      <li><strong>Blind review happens the same day now.</strong> Test in the morning, review in the afternoon: redo every flagged question untimed <em>before</em> checking the key, then score twice. The gap between your timed and blind-review scores tells you whether the problem is comprehension or execution.</li>
+      <li><strong>The day after a test is for fixing, not reviewing.</strong> You already know what you missed — that day you drill those exact question types until the pattern stops repeating.</li>
+      <li><strong>Keep one error log</strong> across all 52 days. Question type, what the trap was, why the credited answer works. It becomes your taper-week reading.</li>
+      <li><strong>Don't drop LR.</strong> Two scored LR sections to one RC means LR is worth about double. RC gets the untimed deep work because it's your variable section.</li>
+      <li><strong>Different test date?</strong> Change the START date at the top of the script and everything re-flows.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+(function(){
+  var START="2026-07-21";
+  var TYPES={
+    exam:{label:"Full exam",cls:"c-exam",color:"#B93A2E"},
+    fix:{label:"Fix your misses",cls:"c-fix",color:"#6B5B95"},
+    rc:{label:"RC deep work",cls:"c-rc",color:"#B08908"},
+    timed:{label:"Timed sections",cls:"c-timed",color:"#2C5A8C"},
+    drill:{label:"Targeted drill",cls:"c-drill",color:"#2F6B57"},
+    rest:{label:"Rest",cls:"c-rest",color:"#8C948C"}
+  };
+  var WEEKS=["Find your real errors","Structure before content","Whose opinion is this?",
+    "Eliminate, don't select","The passages that cost you","Pace under pressure",
+    "Consolidate, then peak","Taper"];
+
+  var D=[
+    // Week 0 — starts today (Tue)
+    {w:0,t:"timed",s:"RC + LR timed",k:["One RC section, one LR section","Flag anything you weren't sure of","Blind review right after"]},
+    {w:0,t:"exam",s:"Baseline exam",k:["Full timed PT in the morning","Blind review it the same afternoon","Score twice: timed, then blind review"]},
+    {w:0,t:"fix",s:"Fix yesterday's misses",k:["Sort every miss by question type","Redo 25 of your worst type untimed","Start the error log"]},
+    {w:0,t:"rc",s:"Two passages, no clock",k:["Write the main point before questions","One line per paragraph: its job","Then answer"]},
+    {w:0,t:"timed",s:"RC + LR timed",k:["Two sections under time","Blind review right after"]},
+
+    // Week 1
+    {w:1,t:"rest",s:"Rest",k:["Nothing. Not even one passage"]},
+    {w:1,t:"exam",s:"Practice test 2",k:["Full timed PT, flag as you go","Blind review the same afternoon","Log every miss"]},
+    {w:1,t:"fix",s:"Fix yesterday's misses",k:["Pull the question types you missed","25–30 of them untimed","Write why each wrong choice fails"]},
+    {w:1,t:"rc",s:"Main point only",k:["3 passages untimed","Answer global questions only","Prephrase before reading choices"]},
+    {w:1,t:"timed",s:"RC + LR timed",k:["Two sections under time","Blind review right after"]},
+    {w:1,t:"drill",s:"Paragraph jobs",k:["4 passages, no questions","Write each paragraph's job in 5 words"]},
+    {w:1,t:"timed",s:"Two sections timed",k:["RC + LR under time","Blind review right after"]},
+
+    // Week 2
+    {w:2,t:"rest",s:"Rest",k:["Off"]},
+    {w:2,t:"exam",s:"Practice test 3",k:["Full timed PT, flag as you go","Blind review the same afternoon","Log every miss"]},
+    {w:2,t:"fix",s:"Fix yesterday's misses",k:["Drill the exact types you missed","Compare to last week's log","Repeats are the real target"]},
+    {w:2,t:"rc",s:"Track the speakers",k:["3 passages untimed","Mark every opinion and whose it is","Circle hedges: some argue, appears to"]},
+    {w:2,t:"timed",s:"RC + LR timed",k:["Two sections under time","Blind review right after"]},
+    {w:2,t:"drill",s:"Tone questions",k:["20+ attitude questions, untimed","Say the tone yourself first","Then find the matching choice"]},
+    {w:2,t:"timed",s:"Two sections timed",k:["RC + LR under time","Blind review right after"]},
+
+    // Week 3
+    {w:3,t:"rest",s:"Rest",k:["Off"]},
+    {w:3,t:"exam",s:"Practice test 4",k:["Full timed PT, flag as you go","Blind review the same afternoon","Compare your gap to week 0"]},
+    {w:3,t:"fix",s:"Fix yesterday's misses",k:["Drill the exact types you missed","30 questions minimum, untimed"]},
+    {w:3,t:"rc",s:"Kill wrong answers",k:["3 passages untimed","One word for why each wrong choice dies","Scope, degree, unsupported, reversal"]},
+    {w:3,t:"timed",s:"RC + LR timed",k:["Two sections under time","Blind review right after"]},
+    {w:3,t:"drill",s:"Inference vs. detail",k:["25 of each","Detail: point to the line","Inference: what must follow"]},
+    {w:3,t:"timed",s:"Two sections timed",k:["RC + LR under time","Blind review right after"]},
+
+    // Week 4
+    {w:4,t:"rest",s:"Rest",k:["Off"]},
+    {w:4,t:"exam",s:"Practice test 5",k:["Full timed PT, flag as you go","Blind review the same afternoon","Log every miss"]},
+    {w:4,t:"fix",s:"Fix yesterday's misses",k:["Drill the exact types you missed","Written reasoning on every one"]},
+    {w:4,t:"rc",s:"Comparative passages",k:["3 pairs, untimed","Write how B would answer A","And what they'd agree on"]},
+    {w:4,t:"timed",s:"RC + LR timed",k:["Two sections under time","Blind review right after"]},
+    {w:4,t:"drill",s:"Science passages",k:["4 of them","Skip the mechanism","Track the claim and who disagrees"]},
+    {w:4,t:"timed",s:"Two sections timed",k:["RC + LR under time","Blind review right after"]},
+
+    // Week 5
+    {w:5,t:"rest",s:"Rest",k:["Off"]},
+    {w:5,t:"exam",s:"Practice test 6",k:["Full timed PT, flag as you go","Blind review the same afternoon","Note where misses landed, not just the type"]},
+    {w:5,t:"fix",s:"Fix yesterday's misses",k:["Drill the exact types you missed","Focus on anything in the back half of sections"]},
+    {w:5,t:"rc",s:"8:45 per passage",k:["Hard stop, move on mid-question","Then clean up untimed","Learn what each passage costs you"]},
+    {w:5,t:"timed",s:"RC + LR timed",k:["Two sections under time","Check if misses cluster in passages 3–4"]},
+    {w:5,t:"drill",s:"Your worst question type",k:["30 questions of it, untimed","Written reasoning on every one"]},
+    {w:5,t:"timed",s:"Four-section sim",k:["Full length, stamina rehearsal","Blind review right after"]},
+
+    // Week 6
+    {w:6,t:"rest",s:"Rest",k:["Off"]},
+    {w:6,t:"exam",s:"Practice test 7",k:["Full timed PT, flag as you go","Blind review the same afternoon","Log every miss"]},
+    {w:6,t:"fix",s:"Fix yesterday's misses",k:["Drill the exact types you missed","This is your last big correction pass"]},
+    {w:6,t:"rc",s:"Redo old passages",k:["3 you missed on in week 1 or 2","Structure should be obvious now","Anywhere it isn't is a live gap"]},
+    {w:6,t:"timed",s:"RC + LR timed",k:["Two sections under time","Blind review right after"]},
+    {w:6,t:"exam",s:"Final full exam",k:["Real conditions, real start time","Blind review the same afternoon","Last full test you take"]},
+    {w:6,t:"fix",s:"Fix what the final exposed",k:["Drill only what you missed yesterday","Then close the book on new material"]},
+
+    // Week 7 — taper
+    {w:7,t:"rest",s:"Rest",k:["Off"]},
+    {w:7,t:"timed",s:"One RC section",k:["Timed, reviewed right after","Stop after two hours"]},
+    {w:7,t:"drill",s:"Read your error log",k:["Start to finish","10 LR questions to stay warm","No new material"]},
+    {w:7,t:"rest",s:"One passage, then stop",k:["Morning warm-up only","Pack your ID","Sleep early"]},
+    {w:7,t:"exam",s:"Test day",k:["5 easy LR questions on the way in","Never go cold into section one"]}
+  ];
+
+  var DOW=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function mk(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
+  function add(d,n){var c=new Date(d.getTime());c.setDate(c.getDate()+n);return c;}
+  function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  function fmt(d){return DOW[d.getDay()]+", "+MON[d.getMonth()]+" "+d.getDate();}
+  function sh(d){return MON[d.getMonth()]+" "+d.getDate();}
+
+  var start=mk(START);
+  D.forEach(function(o,i){o.n=i+1;o.date=add(start,i);});
+  var today=new Date();today.setHours(0,0,0,0);
+  var tIdx=-1;D.forEach(function(o,i){if(key(o.date)===key(today))tIdx=i;});
+  var last=D.length-1;
+
+  var left=Math.max(0,Math.round((D[last].date-today)/86400000));
+  document.getElementById("counter").textContent=left>0?left+" days out":"Done";
+
+  var card=document.getElementById("card"),kicker=document.getElementById("kicker"),
+      title=document.getElementById("title"),steps=document.getElementById("steps"),
+      tomwrap=document.getElementById("tomwrap"),tomlbl=document.getElementById("tomlbl"),
+      tomtxt=document.getElementById("tomtxt"),back=document.getElementById("back"),
+      dayof=document.getElementById("dayof");
+
+  function render(i,isToday){
+    var d=D[i],ty=TYPES[d.t];
+    card.style.borderLeftColor=ty.color;
+    dayof.textContent="Day "+d.n+" of 52 · Week "+d.w+": "+WEEKS[d.w];
+    kicker.innerHTML="<span class='tag "+ty.cls+"'>"+ty.label+"</span> &nbsp; "+
+      (isToday?"Today · "+fmt(d.date):fmt(d.date));
+    title.innerHTML=isToday?"<span class='swipe'>"+d.s+"</span>":d.s;
+    steps.innerHTML=d.k.map(function(s){return "<li>"+s+"</li>";}).join("");
+    if(i<last){
+      var nx=D[i+1];
+      tomlbl.textContent=isToday?"Tomorrow":"Next";
+      tomtxt.textContent=nx.s;
+      tomwrap.style.display="flex";
+    } else tomwrap.style.display="none";
+    back.classList.toggle("on",!isToday);
+  }
+
+  function showToday(){
+    if(tIdx>=0){render(tIdx,true);return;}
+    card.style.borderLeftColor="#18202C";
+    if(today<D[0].date){
+      var n=Math.round((D[0].date-today)/86400000);
+      dayof.textContent="Not started";
+      kicker.textContent="Day 1 is "+fmt(D[0].date);
+      title.innerHTML="Starts in <span class='swipe'>"+n+(n===1?" day":" days")+"</span>";
+      steps.innerHTML="<li>Tap any day below to read ahead</li>";
+      tomlbl.textContent="Day 1";tomtxt.textContent=D[0].s;tomwrap.style.display="flex";
+    } else {
+      dayof.textContent="Complete";kicker.textContent="";
+      title.textContent="Plan finished.";
+      steps.innerHTML="";tomwrap.style.display="none";
+    }
+    back.classList.remove("on");
+  }
+  back.addEventListener("click",function(){showToday();card.scrollIntoView({behavior:"smooth",block:"start"});});
+
+  var cal=document.getElementById("cal"),byW={};
+  D.forEach(function(d){(byW[d.w]=byW[d.w]||[]).push(d);});
+  Object.keys(byW).forEach(function(w){
+    var days=byW[w],block=document.createElement("div");block.className="weekblock";
+    var lab=document.createElement("div");lab.className="wl";
+    lab.innerHTML="<span class='num'>Week "+w+"</span><span class='name'>"+WEEKS[w]+"</span>";
+    block.appendChild(lab);
+    var grid=document.createElement("div");grid.className="grid";
+    for(var p=0;p<days[0].date.getDay();p++){
+      var e=document.createElement("div");e.className="cell empty";grid.appendChild(e);
+    }
+    days.forEach(function(d){
+      var ty=TYPES[d.t],b=document.createElement("button");
+      b.className="cell"+(d.t==="rest"?" rest":"");
+      if(key(d.date)===key(today))b.classList.add("today");
+      else if(d.date<today)b.classList.add("past");
+      b.setAttribute("aria-label",fmt(d.date)+" — "+d.s);
+      b.innerHTML="<span class='bar' style='background:"+ty.color+"'></span>"+
+        "<span class='d'><span>"+sh(d.date)+"</span><span>"+d.n+"</span></span>"+
+        "<span class='lbl'>"+d.s+"</span>";
+      b.addEventListener("click",function(){
+        document.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel");});
+        b.classList.add("sel");
+        render(d.n-1,key(d.date)===key(today));
+        card.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      grid.appendChild(b);
+    });
+    block.appendChild(grid);cal.appendChild(block);
+  });
+
+  showToday();
+})();
+</script>
+</body>
+</html>
